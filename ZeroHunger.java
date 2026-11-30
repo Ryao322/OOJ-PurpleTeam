@@ -3,7 +3,7 @@ package zerohunger;
 import javax.swing.*;
 import java.awt.*;
 import FoodWasteTracker.FoodWasteTracker.FoodWasteGUI;
-//import foodallergies.AllergyDashboard;
+import foodallergies.AllergyDashboard;
 import benita.oops.benitaca.FoodBankHomePageGUI;
 
 
@@ -86,7 +86,7 @@ public class ZeroHunger extends JPanel {
     // 3. ALLERGY & DIETARY REQUIREMENTS
 
     private void runAllergyDashboard() {
-        //new AllergyDashboard().setVisible(true);
+        new AllergyDashboard().setVisible(true);
         JOptionPane.showMessageDialog(this,
                 "Allergy & Dietary Requirements.");
     }
