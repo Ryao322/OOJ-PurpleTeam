@@ -1,9 +1,9 @@
-package com.mycompany.zerohunger;
+package zerohunger;
 
 import javax.swing.*;
 import java.awt.*;
-import foodwastetracker.FoodWasteGUI;
-import foodallergies.AllergyDashboard;
+import FoodWasteTracker.FoodWasteTracker.FoodWasteGUI;
+//import foodallergies.AllergyDashboard;
 import benita.oops.benitaca.FoodBankHomePageGUI;
 
 
@@ -11,7 +11,7 @@ import benita.oops.benitaca.FoodBankHomePageGUI;
  * @author Group (Benita, Ryan, Marie Noela)
  * This is the main page for our application. It should help user to navigate where they are going
  */
-public class ZeroHunger extends JFrame {
+public class ZeroHunger extends JPanel {
 
     private JLabel titleLabel;
     private JLabel statusLabel;
@@ -21,11 +21,8 @@ public class ZeroHunger extends JFrame {
     private JButton exitBtn;
 
     public ZeroHunger() {
-        setTitle("ZeroHunger");
-        setSize(900, 400);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
+        setPreferredSize(new Dimension(900, 400));
 
         statusLabel = new JLabel("Choose an option to get started.", SwingConstants.CENTER);
         statusLabel.setBounds(50, 310, 800, 25);
@@ -89,7 +86,7 @@ public class ZeroHunger extends JFrame {
     // 3. ALLERGY & DIETARY REQUIREMENTS
 
     private void runAllergyDashboard() {
-        new AllergyDashboard().setVisible(true);
+        //new AllergyDashboard().setVisible(true);
         JOptionPane.showMessageDialog(this,
                 "Allergy & Dietary Requirements.");
     }
@@ -104,12 +101,5 @@ public class ZeroHunger extends JFrame {
             JOptionPane.showMessageDialog(this, "Thank you for using ZeroHunger.");
             System.exit(0);
         }
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            ZeroHunger window = new ZeroHunger();
-            window.setVisible(true);
-        });
     }
 }
