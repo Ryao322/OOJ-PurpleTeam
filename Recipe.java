@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package foodwastetracker;
+package FoodWasteTracker.FoodWasteTracker;
 
 /**
  *
@@ -21,4 +21,6 @@ public class Recipe {
     public String getName()         { return name; }
     public String getIngredients()  { return ingredients; }
     public String getInstructions() { return instructions; }
+
+    @Override public String toString() { return name; }
 }
