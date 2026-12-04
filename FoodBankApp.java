@@ -56,8 +56,18 @@ public class FoodBankApp {
                 "Check opening hours",
                 "Vegan, Vegetarian and Gluten-Free options available"
         ));
+        
+        foodBanks.addFoodBank(new FoodBankDetails(
+                "Feed Our Homeless",
+                "Dublin 11",
+                "Closed Sundays",
+                "Vegan, Vegetarian and Gluten-Free options available"
+        ));
    
    }
 }
+    
+
+
     
 
