@@ -9,6 +9,7 @@ package benita.oops.benitaca;
  * @author benit
  */
 
+import benita.oops.benitaca.FoodBankDetails;
 import java.util.ArrayList;
 
 public class FoodBankDirectory {

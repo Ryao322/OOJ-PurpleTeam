@@ -44,6 +44,8 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
         detailsTextArea4 = new javax.swing.JTextArea();
         jScrollPane6 = new javax.swing.JScrollPane();
         detailsTextArea5 = new javax.swing.JTextArea();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        detailsTextArea6 = new javax.swing.JTextArea();
 
         jPanel1.setBackground(new java.awt.Color(240, 255, 240));
 
@@ -77,6 +79,12 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
         detailsTextArea5.setText("Mendicity Institution\n                Dublin 8\n                Check opening hours\n                Vegan, Vegetarian and Gluten-Free options available");
         jScrollPane6.setViewportView(detailsTextArea5);
 
+        detailsTextArea6.setColumns(20);
+        detailsTextArea6.setForeground(new java.awt.Color(0, 100, 0));
+        detailsTextArea6.setRows(5);
+        detailsTextArea6.setText("Mendicity Institution\n                Dublin 8\n                Check opening hours\n                Vegan, Vegetarian and Gluten-Free options available");
+        jScrollPane7.setViewportView(detailsTextArea6);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -88,7 +96,8 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 574, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(17, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -104,6 +113,8 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(47, Short.MAX_VALUE))
         );
 
@@ -123,7 +134,6 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
 
@@ -133,11 +143,13 @@ public class FoodBankDetailsGUI extends javax.swing.JFrame {
     private javax.swing.JTextArea detailsTextArea3;
     private javax.swing.JTextArea detailsTextArea4;
     private javax.swing.JTextArea detailsTextArea5;
+    private javax.swing.JTextArea detailsTextArea6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane7;
     // End of variables declaration//GEN-END:variables
 }

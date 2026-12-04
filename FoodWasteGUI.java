@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package FoodWasteTracker.FoodWasteTracker;
+package FoodWasteTracker;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -14,7 +14,7 @@ import java.util.ArrayList;
  */
 
 
-public class FoodWasteGUI extends JPanel {
+public class FoodWasteGUI extends JFrame {
 
     private CardLayout cards = new CardLayout();
     private JPanel cardPanel = new JPanel(cards);
@@ -41,12 +41,16 @@ public class FoodWasteGUI extends JPanel {
     private JTextArea recipeDetails = new JTextArea();
 
     public FoodWasteGUI() {
+        super("Food Waste Tracker");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
         cardPanel.add(buildMenu(), "menu");
         cardPanel.add(buildAddForm(), "add");
         cardPanel.add(buildSearchForm(), "search");
         cardPanel.add(buildRecipeForm(), "recipe");
-        setLayout(new BorderLayout());
-        add(cardPanel, BorderLayout.CENTER);
+        setContentPane(cardPanel);
+        pack();
+        setLocationRelativeTo(null);
     }
 
     //MENU 
@@ -106,6 +110,13 @@ public class FoodWasteGUI extends JPanel {
         if (name.contains("|")) {
             JOptionPane.showMessageDialog(this,
                     "Food name cannot contain the '|' character.");
+            return;
+        }
+        // NEW: also reject '|' in the expiry field so the saved record
+        // isn't silently dropped on the next load.
+        if (exp.contains("|")) {
+            JOptionPane.showMessageDialog(this,
+                    "Expiry date cannot contain the '|' character.");
             return;
         }
         int qty;
@@ -172,7 +183,14 @@ public class FoodWasteGUI extends JPanel {
                 JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
             tracker.delete(id);
-            refreshTable(tracker.getAll());
+            // NEW: keep the current search filter after deleting instead of
+            // resetting the table to "Show All".
+            String kw = searchFld.getText().trim();
+            if (kw.isEmpty()) {
+                refreshTable(tracker.getAll());
+            } else {
+                refreshTable(tracker.search(kw));
+            }
         }
     }
 
@@ -224,9 +242,23 @@ public class FoodWasteGUI extends JPanel {
 
     // returns to the group's main menu card
     private void goToMainMenu() {
-        Container parent = getParent();
-        if (parent != null && parent.getLayout() instanceof CardLayout) {
-            ((CardLayout) parent.getLayout()).show(parent, "menu");
+        // NEW: close this window, but only open a fresh ZeroHunger if one
+        // isn't already on screen. This avoids piling up duplicate main
+        // menu windows every time the user goes back and forth.
+        dispose();
+        boolean alreadyOpen = false;
+        for (Window w : Window.getWindows()) {
+            if (w instanceof zerohunger.ZeroHunger && w.isShowing()) {
+                alreadyOpen = true;
+                break;
+            }
         }
+        if (!alreadyOpen) {
+            new zerohunger.ZeroHunger().setVisible(true);
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new FoodWasteGUI().setVisible(true));
     }
 }

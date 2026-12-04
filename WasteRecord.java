@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package FoodWasteTracker.FoodWasteTracker;
+package FoodWasteTracker;
 
 interface Wasteable {
     String getWasteReason();
@@ -46,9 +46,10 @@ public class WasteRecord implements Wasteable {
     public String toFileLine() {
         String safeName   = food.getFoodName().replace("|", "/");
         String safeReason = wasteReason.replace("|", "/");
+        String safeExpiry = food.getExpiryDate().replace("|", "/");
         return id + "|" + safeName + "|" + food.getQuantity() + "|"
-             + food.getExpiryDate() + "|" + safeReason + "|"
-             + (food instanceof PerishableFood ? "P" : "N");
+                + safeExpiry + "|" + safeReason + "|"
+                + (food instanceof PerishableFood ? "P" : "N");
     }
 
     @Override public String toString() {
