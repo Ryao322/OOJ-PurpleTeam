@@ -307,7 +307,6 @@ public class RegisterAllergies extends javax.swing.JFrame {
             writer.println("Severity: " + severity);
             writer.println("Dietary Preferences: " + dietary);
             writer.println("Additional Information: " + additionalInfo);
-            writer.println("--------------------------------");
 
             writer.close();
 
