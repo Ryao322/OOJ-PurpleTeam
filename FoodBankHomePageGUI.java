@@ -168,9 +168,6 @@ public class FoodBankHomePageGUI extends javax.swing.JFrame {
     private void foodBankDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodBankDetailsActionPerformed
         // TODO add your handling code here:
         //open food bank details
-        FoodBankDetailsGUI details = new FoodBankDetailsGUI();
-
-        details.setVisible(true);
     }//GEN-LAST:event_foodBankDetailsActionPerformed
 
     private void foodBankDirectoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodBankDirectoryActionPerformed
