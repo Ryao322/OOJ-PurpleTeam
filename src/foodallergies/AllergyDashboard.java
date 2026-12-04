@@ -43,7 +43,6 @@ public class AllergyDashboard extends javax.swing.JFrame {
         btnFindFood = new javax.swing.JButton();
         btnRecipes = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        btnBackToMainMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -86,13 +85,6 @@ public class AllergyDashboard extends javax.swing.JFrame {
 
         jLabel3.setText("SDG 2 – Zero Hunger | Food for Everyone");
 
-        btnBackToMainMenu.setText("Back to Main Menu");
-        btnBackToMainMenu.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBackToMainMenuActionPerformed(evt);
-            }
-        });
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -121,10 +113,7 @@ public class AllergyDashboard extends javax.swing.JFrame {
                             .addComponent(btnRegisterAllergies)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(177, 177, 177)
-                        .addComponent(jLabel3))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(228, 228, 228)
-                        .addComponent(btnBackToMainMenu)))
+                        .addComponent(jLabel3)))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -145,9 +134,7 @@ public class AllergyDashboard extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnManageProfile)
                     .addComponent(btnRecipes))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
-                .addComponent(btnBackToMainMenu)
-                .addGap(46, 46, 46)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 136, Short.MAX_VALUE)
                 .addComponent(jLabel3)
                 .addContainerGap())
         );
@@ -197,14 +184,6 @@ public class AllergyDashboard extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnRecipesActionPerformed
 
-    private void btnBackToMainMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToMainMenuActionPerformed
-        // TODO add your handling code here:
-        com.mycompany.zerohunger.ZeroHunger mainMenu = new com.mycompany.zerohunger.ZeroHunger();
-
-        mainMenu.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_btnBackToMainMenuActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -231,7 +210,6 @@ public class AllergyDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBackToMainMenu;
     private javax.swing.JButton btnFindFood;
     private javax.swing.JButton btnManageProfile;
     private javax.swing.JButton btnRecipes;

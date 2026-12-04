@@ -16,16 +16,79 @@ import javax.swing.JOptionPane;
  * @author Marie Noela
  */
 public class FindSuitableFood extends javax.swing.JFrame {
+    
+    private ArrayList<FoodItem> foodList = new ArrayList<>();
 
     private String fullName;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FindSuitableFood.class.getName());
+
+    
+private void loadFoodItems() {
+    foodList.clear();
+
+    try (java.io.BufferedReader reader =
+            new java.io.BufferedReader(
+                    new java.io.FileReader("foods.txt"))) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            String[] parts = line.split(",", 3);
+
+            if (parts.length == 3) {
+                FoodItem food = new FoodItem(
+                        parts[0].trim(),
+                        parts[1].trim(),
+                        parts[2].trim()
+                );
+
+                foodList.add(food);
+            }
+        }
+
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Error loading food data: " + e.getMessage()
+        );
+    }
+}
+
+
+private void saveFoodItems() {
+
+    try (java.io.BufferedWriter writer =
+            new java.io.BufferedWriter(
+                    new java.io.FileWriter("foods.txt", false))) {
+
+        for (FoodItem food : foodList) {
+
+            writer.write(
+                    food.getFoodName() + ","
+                    + food.getCategory() + ","
+                    + food.getIngredients()
+            );
+
+            writer.newLine();
+        }
+
+    } catch (java.io.IOException e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error saving food data: " + e.getMessage()
+        );
+    }
+}
+
 
     /**
      * Creates new form FindSuitableFood
      */
     public FindSuitableFood(String fullName) {
         initComponents();
+        loadFoodItems();
         this.fullName = fullName;
     }
 
@@ -48,6 +111,8 @@ public class FindSuitableFood extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtFoodResults = new javax.swing.JTextArea();
         btnBack = new javax.swing.JButton();
+        btnAddFood = new javax.swing.JButton();
+        btnUpdateFood = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -93,6 +158,20 @@ public class FindSuitableFood extends javax.swing.JFrame {
             }
         });
 
+        btnAddFood.setText("Add Food");
+        btnAddFood.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddFoodActionPerformed(evt);
+            }
+        });
+
+        btnUpdateFood.setText("Update Food");
+        btnUpdateFood.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateFoodActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -110,20 +189,24 @@ public class FindSuitableFood extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel4)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(cmbFoodCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(53, 53, 53)
-                                .addComponent(btnSearchFood))
-                            .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel3)
                                 .addGap(34, 34, 34)
-                                .addComponent(txtSearchFood, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(txtSearchFood, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(cmbFoodCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(53, 53, 53)
+                                .addComponent(btnSearchFood)
+                                .addGap(78, 78, 78)
+                                .addComponent(btnAddFood)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                                .addComponent(btnUpdateFood))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(58, 58, 58)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(243, 243, 243)
                         .addComponent(btnBack)))
-                .addContainerGap(103, Short.MAX_VALUE))
+                .addGap(24, 24, 24))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -139,7 +222,9 @@ public class FindSuitableFood extends javax.swing.JFrame {
                 .addGap(37, 37, 37)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbFoodCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearchFood))
+                    .addComponent(btnSearchFood)
+                    .addComponent(btnAddFood)
+                    .addComponent(btnUpdateFood))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -164,11 +249,11 @@ public class FindSuitableFood extends javax.swing.JFrame {
         String searchFood = txtSearchFood.getText().trim().toLowerCase();
         String selectedCategory = cmbFoodCategory.getSelectedItem().toString();
 
-        if (searchFood.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter a food or meal name.");
-            return;
-        }
+        if (fullName == null || fullName.trim().isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "User name is missing. Please return to the dashboard and register or select a user first.");
+    return;
+}
 
         // Get the current user's saved allergies
         ArrayList<String> userAllergies = new ArrayList<>();
@@ -227,66 +312,47 @@ public class FindSuitableFood extends javax.swing.JFrame {
 
         StringBuilder results = new StringBuilder();
 
-        // Read foods.txt
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("foods.txt"))) {
+        
+// Search through the ArrayList of FoodItem objects
+for (FoodItem food : foodList) {
 
-            String line;
+    String foodName = food.getFoodName();
+    String category = food.getCategory();
+    String ingredients = food.getIngredients();
 
-            while ((line = reader.readLine()) != null) {
+    boolean matchesName = searchFood.isEmpty()
+            || foodName.toLowerCase().contains(searchFood);
 
-                String[] foodDetails = line.split(",", -1);
+    boolean matchesCategory =
+            selectedCategory.equals("All Categories")
+            || category.equalsIgnoreCase(selectedCategory);
 
-                if (foodDetails.length >= 3) {
+    if (matchesName && matchesCategory) {
 
-                    String foodName = foodDetails[0].trim();
-                    String category = foodDetails[1].trim();
-                    String ingredients = foodDetails[2].trim();
+        boolean hasAllergen = false;
 
-                    boolean matchesName
-                            = foodName.toLowerCase().contains(searchFood);
-
-                    boolean matchesCategory
-                            = selectedCategory.equals("All Categories")
-                            || category.equalsIgnoreCase(selectedCategory);
-
-                    if (matchesName && matchesCategory) {
-
-                        // STEP 3: Check for allergens
-                        boolean hasAllergen = false;
-
-                        for (String allergy : userAllergies) {
-
-                            if (ingredients.toLowerCase().contains(allergy)) {
-                                hasAllergen = true;
-                                break;
-                            }
-                        }
-
-                        // Only display safe foods
-                        if (!hasAllergen) {
-
-                            results.append("Food: ")
-                                    .append(foodName).append("\n");
-
-                            results.append("Category: ")
-                                    .append(category).append("\n");
-
-                            results.append("Ingredients: ")
-                                    .append(ingredients).append("\n");
-
-                            results.append("--------------------------------\n");
-                        }
-                    }
-                }
+        for (String allergy : userAllergies) {
+            if (ingredients.toLowerCase().contains(allergy)) {
+                hasAllergen = true;
+                break;
             }
-
-        } catch (IOException e) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Error reading food data: " + e.getMessage());
-            return;
         }
+
+        if (!hasAllergen) {
+            results.append("Food: ")
+                    .append(foodName).append("\n");
+
+            results.append("Category: ")
+                    .append(category).append("\n");
+
+            results.append("Ingredients: ")
+                    .append(ingredients).append("\n");
+
+            results.append("--------------------------------\n");
+        }
+    }
+}
+
 
         // Display results
         if (results.length() == 0) {
@@ -304,6 +370,106 @@ public class FindSuitableFood extends javax.swing.JFrame {
     private void txtSearchFoodActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchFoodActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchFoodActionPerformed
+
+    private void btnAddFoodActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddFoodActionPerformed
+        // TODO add your handling code here:
+        
+String foodName = JOptionPane.showInputDialog(this, "Enter food name:");
+
+if (foodName == null || foodName.trim().isEmpty()) {
+    return;
+}
+
+String category = JOptionPane.showInputDialog(this, "Enter food category:");
+
+if (category == null || category.trim().isEmpty()) {
+    return;
+}
+
+String ingredients = JOptionPane.showInputDialog(this, "Enter ingredients (separate with semicolons):");
+
+if (ingredients == null || ingredients.trim().isEmpty()) {
+    return;
+}
+
+FoodItem newFood = new FoodItem(
+        foodName.trim(),
+        category.trim(),
+        ingredients.trim()
+);
+
+foodList.add(newFood);
+
+try (java.io.BufferedWriter writer =
+        new java.io.BufferedWriter(
+                new java.io.FileWriter("foods.txt", true))) {
+
+    writer.write(foodName.trim() + "," + category.trim() + "," + ingredients.trim());
+    writer.newLine();
+
+    JOptionPane.showMessageDialog(this, "Food added successfully!");
+
+} catch (java.io.IOException e) {
+    foodList.remove(newFood);
+    JOptionPane.showMessageDialog(this, "Error saving food: " + e.getMessage());
+}
+
+    }//GEN-LAST:event_btnAddFoodActionPerformed
+
+    private void btnUpdateFoodActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateFoodActionPerformed
+        // TODO add your handling code here:
+        
+String foodName = JOptionPane.showInputDialog(
+        this, "Enter the name of the food to update:");
+
+if (foodName == null || foodName.trim().isEmpty()) {
+    return;
+}
+
+boolean found = false;
+
+for (FoodItem food : foodList) {
+
+    if (food.getFoodName().equalsIgnoreCase(foodName.trim())) {
+
+        String newName = JOptionPane.showInputDialog(
+                this, "Enter new food name:", food.getFoodName());
+
+        if (newName == null || newName.trim().isEmpty()) {
+            return;
+        }
+
+        String newCategory = JOptionPane.showInputDialog(
+                this, "Enter new category:", food.getCategory());
+
+        if (newCategory == null || newCategory.trim().isEmpty()) {
+            return;
+        }
+
+        String newIngredients = JOptionPane.showInputDialog(
+                this, "Enter new ingredients:", food.getIngredients());
+
+        if (newIngredients == null || newIngredients.trim().isEmpty()) {
+            return;
+        }
+
+        food.setFoodName(newName.trim());
+        food.setCategory(newCategory.trim());
+        food.setIngredients(newIngredients.trim());
+
+        found = true;
+        break;
+    }
+}
+
+if (found) {
+    saveFoodItems();
+    JOptionPane.showMessageDialog(this, "Food updated successfully!");
+} else {
+    JOptionPane.showMessageDialog(this, "Food not found.");
+}
+
+    }//GEN-LAST:event_btnUpdateFoodActionPerformed
 
     /**
      * @param args the command line arguments
@@ -331,8 +497,10 @@ public class FindSuitableFood extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddFood;
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnSearchFood;
+    private javax.swing.JButton btnUpdateFood;
     private javax.swing.JComboBox<String> cmbFoodCategory;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
